@@ -3,7 +3,7 @@ $('.logo').insertAdjacentHTML('afterbegin',sun)
 let paused=true
 const escapeHTML=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
 const pages=['ideas','work','projects','feed','life','island']
-const names=['快速认识我','个人工作','小开发','Stream','兴趣相册','过去的我']
+const names=['快速认识我','既往工作','小开发','Stream','兴趣相册','过去的我']
 const icon=d=>svg('<path d="'+d+'"/>','0 0 24 24')
 const ideas=entries.filter(i=>i.type==='ideas').map(i=>[i.id,i.a,i.b,i.tags[0]||'随笔',i.date,i.text])
 const safe=s=>escapeHTML(s).replaceAll('"','&quot;')
