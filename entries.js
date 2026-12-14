@@ -2,7 +2,7 @@ const entries = [
   {
     "type": "life",
     "id": "86c5e95aa7be252ccac9",
-    "date": "2026.12.14",
+    "date": "2026.12.02",
     "a": "草莓奶油松饼",
     "b": "",
     "title": "",
@@ -20,7 +20,7 @@ const entries = [
   {
     "type": "life",
     "id": "f85e524cafe66f89d2e3",
-    "date": "2026.12.14",
+    "date": "2026.11.28",
     "a": "纳豆手卷与握寿司",
     "b": "",
     "title": "",

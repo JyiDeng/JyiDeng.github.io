@@ -33,22 +33,18 @@ main{min-height:0;overflow:auto;background:#fff8db}
 .c4{--x:79%;--y:72%;--color:#038254}
 .float{animation:float 5.7s ease-in-out var(--delay) infinite}
 @keyframes float{0%,100%{transform:translateY(-2%)}50%{transform:translateY(2%)}}
-.paused .float,.cloud:hover .float,.cloud:focus .float{animation-play-state:paused}
+.paused .float{animation-play-state:paused}
 .poster{position:relative;transform:rotate(var(--angle));transition:transform .2s}
-.cloud:hover{z-index:4}
-.cloud:hover .poster,.cloud:focus-visible .poster{transform:scale(1.05)}
 .shape{width:100%}
 .drawing{position:absolute;width:26%;left:37%;top:-8%}
-.copy{position:absolute;inset:25% 9% 10%;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--ink)}
+.copy{position:absolute;inset:21% 7% 12%;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--ink)}
 .copy strong{display:block;font:11.4cqw/1.07 display,sans-serif;-webkit-text-stroke:.035em;white-space:nowrap;width:100%}
 .copy em{font-style:normal;color:var(--color)}
-.copy span{font-size:3.45cqw;font-weight:bold;letter-spacing:.09em;margin-top:3.2cqw}
-.copy b{display:inline-block;margin-left:1cqw;font:700 4.5cqw/1 Arial}
+.c0 .copy strong{font-size:10.2cqw;line-height:1.03}
 .c0 .copy em{background:linear-gradient(transparent 75%,var(--gold) 75% 94%,transparent 94%)}
-.tools{position:absolute;bottom:4%;gap:15px;padding:0 18px;min-height:46px;border:2px solid;border-radius:35px;box-shadow:2px 3px;background:var(--cream);z-index:6;white-space:nowrap}
-.tools button{gap:8px;font-weight:bold;padding:10px 0}
+.tools{position:absolute;bottom:4%;padding:0;min-height:44px;border:2px solid;border-radius:35px;box-shadow:2px 3px;background:var(--cream);z-index:6;white-space:nowrap}
+.tools button{padding:11px;border-radius:50%}
 .tools svg{width:20px}
-#motion{padding-left:15px;border-left:1.5px solid;height:21px}
 .catalog,.isle,.paper{width:min(92%,1660px);margin:auto;padding:4dvh 0}
 .catalog{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr);gap:3dvh}
 .bar{gap:12px}
@@ -113,7 +109,6 @@ dialog h1{margin-right:20px}
 .scene{height:158vw}
 .cloud{width:49%}.c0{width:62%;--y:46%}
 .c1{--x:25%;--y:16%}.c2{--x:75%;--y:22%}.c3{--x:25%;--y:70%}.c4{--x:75%;--y:75%}
-.copy span{font-size:4.6cqw}.copy strong{font-size:11.8cqw}
 .plane{left:53%;top:3%}
 .tools{bottom:3%;min-height:40px;gap:10px;font-size:14px}
 }

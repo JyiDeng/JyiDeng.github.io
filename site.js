@@ -1,9 +1,9 @@
 const $=s=>document.querySelector(s), main=$('main'),modal=$('dialog')
 $('.logo').insertAdjacentHTML('afterbegin',sun)
-let paused=matchMedia('(prefers-reduced-motion:reduce)').matches, page=0
+let paused=true
 const escapeHTML=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
 const pages=['ideas','work','projects','feed','life','island']
-const names=['科技断言','个人工作','小开发','Stream','兴趣相册','过去的我']
+const names=['快速认识我','个人工作','小开发','Stream','兴趣相册','过去的我']
 const icon=d=>svg('<path d="'+d+'"/>','0 0 24 24')
 const ideas=entries.filter(i=>i.type==='ideas').map(i=>[i.id,i.a,i.b,i.tags[0]||'随笔',i.date,i.text])
 const safe=s=>escapeHTML(s).replaceAll('"','&quot;')
@@ -11,29 +11,26 @@ const link=(url,label)=>/^https?:\/\//.test(url)?`<a class="pill" href="${safe(u
 const paragraphs=text=>text.split(/\n\s*\n/).filter(Boolean).map(p=>'<p class="prose">'+escapeHTML(p)+'</p>').join('')
 const pictures=item=>item.images.map(src=>`<a href="assets/${safe(src)}" target="_blank" rel="noopener"><img src="assets/${safe(src)}" alt="${safe(item.a)}"></a>`).join('')
 function clouds(){
- const total=Math.ceil(ideas.length/5)
- if(!total){main.innerHTML='<div class="sky"><h1>还没有文章</h1></div>';return}
+ const intro=[
+  ['做成世界上','从未有人','做过的事情！'],
+  ['想要连接','虚拟和现实'],
+  ['我最想要的礼物','是时间'],
+  ['世界真奇妙','我喜欢探索'],
+  ['身体健康','至上']
+ ]
  main.innerHTML=`<div class="sky">${bank}<div class="scene">${plane}
  ${[[5,43,3],[36,13,2.6],[62,21,2],[93,49,3],[38,78,2],[65,86,3.2],[7,9,1.7],[91,81,1.7],[31,51,1.4]].map(([x,y,w],i)=>`<i style="left:${x}%;top:${y}%;width:${w}%;transform:rotate(${i%2?12:-10}deg)">${spark}</i>`).join('')}
- ${ideas.slice(page*5,page*5+5).map(([id,a,b,tag,date],n)=>`<a class="cloud c${n}" href="#ideas/${id}" style="--delay:-${n*1.7}s"><div class="float"><div class="poster">${puff(n)}<div class="drawing">${art[n]}</div><div class="copy"><strong>${escapeHTML(a)}<br><em>${escapeHTML(b)}</em></strong><span>${escapeHTML(tag)}${entries.find(i=>i.id===id)?.source.startsWith("AI 生成")?" · AI 生成":""} <b>↗</b></span></div></div></div></a>`).join('')}
- </div><div class="tools">${total>1?`<button id="prev" aria-label="上一页">←</button>${page+1}/${total}<button id="next" aria-label="下一页">→</button>`:''}<button id="list">${icon('M4 6h1m4 0h11M4 12h1m4 0h11M4 18h1m4 0h11')}列表</button><button id="motion"></button></div></div>`
+ ${intro.map((lines,n)=>`<div class="cloud c${n}" style="--delay:-${n*1.7}s"><div class="float"><div class="poster">${puff(n)}<div class="drawing">${art[n]}</div><div class="copy"><strong>${lines.slice(0,-1).join('<br>')}<br><em>${lines.at(-1)}</em></strong></div></div></div></div>`).join('')}
+ </div><div class="tools"><button id="motion"></button></div></div>`
  const motion=()=>{
   $('.sky').classList.toggle('paused',paused)
   $('#motion').innerHTML=paused?icon('M7 4l12 8-12 8Z'):icon('M8 5v14M16 5v14')
-  $('#motion').title=paused?'继续浮动':'暂停浮动'
+  $('#motion').title=paused?'开启浮动':'暂停浮动'
   $('#motion').setAttribute('aria-label',$('#motion').title)
  }
  motion()
  $('#motion').onclick=()=>{paused=!paused;motion()}
- $('#list').onclick=()=>location.hash='ideas/list'
- if(total>1){
-  $('#prev').onclick=()=>{page=(page+total-1)%total;clouds()}
-  $('#next').onclick=()=>{page=(page+1)%total;clouds()}
- }
- document.fonts.ready.then(()=>document.querySelectorAll('.copy strong').forEach(el=>{
-   let size=parseFloat(getComputedStyle(el).fontSize)
-   if(el.scrollWidth>el.clientWidth)el.style.fontSize=size*el.clientWidth/el.scrollWidth+'px'
- }))
+
 }
 function gallery(){
  main.innerHTML=`<div class="catalog"><div class="bar"><h1>小开发 <small id="count"></small></h1><input type="search" placeholder="搜索项目" aria-label="搜索项目"><select aria-label="按创建年份筛选"><option value="">全部年份</option>${[...new Set(projects.map(p=>p[4]))].sort().reverse().map(y=>'<option>'+y+'</option>').join('')}</select></div><div class="grid"></div></div>`
@@ -49,7 +46,7 @@ function gallery(){
 function stream(type){
  const life=type==='life',items=entries.filter(i=>i.type===type).sort((a,b)=>b.date.localeCompare(a.date))
  const tags=[...new Set(items.flatMap(i=>i.tags))]
- main.innerHTML=`<div class="stream"><h1>${life?'兴趣相册':'Stream'} <small>${life?'PHOTO DIARY':'REPOSTS'}</small></h1><div class="tags"></div><div class="posts"></div></div>`
+ main.innerHTML=`<div class="stream"><h1>${life?'兴趣相册':'Stream'} <small>${life?'PHOTO DIARY':'时间流 · 快速REPOSTS'}</small></h1><div class="tags"></div><div class="posts"></div></div>`
  if(!items.length){
  $('.posts').innerHTML=`<div class="empty">${svg('<path fill="#fffdf0" d="M10 47Q14 92 59 92T110 47Z"/><ellipse cx="60" cy="47" rx="50" ry="14" fill="#ffc83e"/><path fill="white" d="M22 48 Q15 33 33 32 Q39 14 55 26 Q71 19 78 37 Q102 43 89 50 Q53 58 22 48Z"/><circle cx="57" cy="40" r="11" fill="#ff7b31"/><path d="M46 70v3m25-3v3m-18 4q5 7 11 0M77 35l28-30M83 38l33-27"/>')}<h2>好吃的，留张照片</h2><p>第一张照片还没来。</p></div>`
  return
