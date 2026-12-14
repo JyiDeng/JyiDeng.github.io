@@ -44,7 +44,7 @@ function gallery(){
  update()
 }
 function stream(type){
- const life=type==='life',items=entries.filter(i=>i.type===type).sort((a,b)=>b.date.localeCompare(a.date))
+ const life=type==='life',items=entries.filter(i=>i.type===type).sort((a,b)=>b.date.localeCompare(a.date)||(b.time||'').localeCompare(a.time||''))
  const tags=[...new Set(items.flatMap(i=>i.tags))]
  main.innerHTML=`<div class="stream"><h1>${life?'兴趣相册':'Stream'} <small>${life?'PHOTO DIARY':'时间流 · 快速REPOSTS'}</small></h1><div class="tags"></div><div class="posts"></div></div>`
  if(!items.length){
@@ -56,16 +56,16 @@ function stream(type){
   $('.posts').innerHTML=items.filter(i=>!tag||i.tags.includes(tag)).map(item=>{
    const {date,a,url,text,source,images,id}=item
    if(life)return `<a class="photo" href="#life/${id}"><img src="assets/${safe(images[0])}" alt="${safe(a)}"><strong>${escapeHTML(a)}</strong><small>${date} · ${images.length} 张</small></a>`
-   const target=images.length?`href="#feed/${id}"`:`href="${safe(url)}" target="_blank" rel="noopener noreferrer"`
+   const target=`href="#feed/${id}"`
    return `<div class="post">
-    <time>${date}</time>
+    ${postTime(item)}
     <div class="note">
      <a class="readShots" ${target} title="${safe(a)}">
       <strong>${escapeHTML(a)}</strong>
      </a>
      <div class="comment">
-      ${paragraphs(text)}
-      <div class="foot"><span>${item.tags.map(t=>'#'+escapeHTML(t)).join('　')}</span>
+      <a class="readComment" ${target}>${paragraphs(text||"查看详情")}</a>
+      <div class="foot">
        <a href="${safe(url)}" target="_blank" rel="noopener noreferrer">${escapeHTML(source||new URL(url).hostname)} ↗</a>
       </div>
      </div>
@@ -76,6 +76,49 @@ function stream(type){
  $('.tags').onclick=e=>{if(e.target.matches('button'))filter(['',...tags][+e.target.dataset.tag])}
  filter('')
 }
+function postTime({date,time}){
+ const stamp=date.replaceAll('.','-')+(time?'T'+time+'+08:00':'')
+ return `<time datetime="${stamp}">${date} <small>${time||''} 北京时间</small></time>`
+}
+function showPost(item){
+ const {images,text,tags,url,source,a}=item
+ const count=images.length
+ const viewer=count?`<div class="viewer">
+  <a class="shot" target="_blank" rel="noopener"><img alt=""></a>
+  ${count>1?`<div class="pager"><button aria-label="上一张">←</button><output aria-live="polite"></output><button aria-label="下一张">→</button></div>`:''}
+ </div>`:''
+ show(escapeHTML(a),`${postTime(item)}${paragraphs(text)}
+  <div class="postTags">${tags.map(t=>'#'+escapeHTML(t)).join('　')}</div>
+  ${link(url,escapeHTML(source||'查看原帖'))}`,'feedReader',viewer)
+ if(!count)return
+ let index=0
+ function turn(step){
+  index=Math.max(0,Math.min(count-1,index+step))
+  const shot=$('.shot'),img=shot.querySelector('img')
+  img.alt=a+' · 第 '+(index+1)+' 张'
+  img.src=shot.href='assets/'+images[index]
+  if(count===1)return
+  $('.pager output').textContent=(index+1)+' / '+count
+  $('.pager button:first-child').disabled=index===0
+  $('.pager button:last-child').disabled=index===count-1
+ }
+ turn(0)
+ if(count===1)return
+ $('.pager button:first-child').onclick=()=>turn(-1)
+ $('.pager button:last-child').onclick=()=>turn(1)
+ modal.onkeydown=e=>{
+  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+   e.preventDefault()
+   turn(e.key==='ArrowLeft'?-1:1)
+  }
+ }
+ let start
+ $('.shot').ontouchstart=e=>{start=e.touches[0]}
+ $('.shot').ontouchend=e=>{
+  const end=e.changedTouches[0],dx=end.clientX-start.clientX
+  if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(end.clientY-start.clientY))turn(dx<0?1:-1)
+ }
+}
 function showProject(id){
  const project=projects.find(p=>p[2]===id)
  if(!project)return
@@ -84,9 +127,11 @@ function showProject(id){
  const github='https://github.com/JyiDeng/'+repo
  show(title,`<img src="assets/${pic}.webp" alt="${title}界面"><div class="description"><strong>${text}</strong><p>${details[pic]}</p></div>${play}${link(demos[pic]||github,demos[pic]?'前往网页':'前往 GitHub 项目页')}`,'wide project')
 }
-function show(title,body,style=''){
+function show(title,body,style='',viewer=''){
+ modal.onkeydown=null
  modal.className=style
- $('dialog section').innerHTML='<h1 id="heading">'+title+'</h1>'+body
+ const content='<h1 id="heading">'+title+'</h1>'+body
+ $('dialog section').innerHTML=viewer?viewer+'<div class="postText">'+content+'</div>':content
  modal.showModal()
  $('dialog section').scrollTop=0
 }
@@ -110,13 +155,14 @@ function render(){
  document.title=title+' · JyiDeng'
  if(modal.open)modal.close()
  if(main.className!==key){
+ main.scrollTop=0
  main.className=key
  document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+key?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'))
  if(key==='ideas')clouds()
  if(key==='projects')gallery()
  if(key==='feed'||key==='life')stream(key)
  if(key==='work'){
- main.innerHTML=paper+'<footer>未完待续　<span>To be continued …</span></footer>'
+ main.innerHTML='<div class="continued">未完待续　<span>To be continued …</span></div>'+paper
  $('#figure').onclick=()=>show('图 1　LLMEval-Fair 评测流程',$('#figure').innerHTML,'wide')
  }
  if(key==='island')main.innerHTML='<div class="isle"><h1>过去的我 <small>2024 / 2025</small></h1>'+rows(archive.map((p,i)=>[p.date,titles[i],'island/'+i]))+'</div>'
@@ -124,7 +170,7 @@ function render(){
  if(key==='projects'&&id)showProject(id)
  if(key==='feed'&&id){
   const item=entries.find(i=>i.id===id&&i.type==='feed')
-  if(item)show(escapeHTML(item.a),'<small>'+escapeHTML(item.source)+'</small>'+pictures(item)+link(item.url,'查看原帖'),'reader')
+  if(item)showPost(item)
  }
  if(key==='life'&&id){
   const item=entries.find(i=>i.id===id&&i.type==='life')
