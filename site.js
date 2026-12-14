@@ -85,7 +85,7 @@ function showPost(item){
  const count=images.length
  const viewer=count?`<div class="viewer">
   <a class="shot" target="_blank" rel="noopener"><img alt=""></a>
-  ${count>1?`<div class="pager"><button aria-label="上一张">←</button><output aria-live="polite"></output><button aria-label="下一张">→</button></div>`:''}
+  ${count>1?`<div class="pager"><button aria-label="上一张">${icon('M20 12H4m6-6-6 6 6 6')}</button><output aria-live="polite"></output><button aria-label="下一张">${icon('M4 12H20m-6-6 6 6-6 6')}</button></div>`:''}
  </div>`:''
  show(escapeHTML(a),`${postTime(item)}${paragraphs(text)}
   <div class="postTags">${tags.map(t=>'#'+escapeHTML(t)).join('　')}</div>

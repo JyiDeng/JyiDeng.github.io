@@ -217,7 +217,8 @@ nav a{padding:4px;font-size:14px}
 .shot img{width:100%;height:100%;object-fit:contain;margin:0}
 .pager{display:flex;align-items:center;justify-content:center;gap:24px;padding:7px;background:#ffeb94;border-top:2px solid}
 .pager output{font:600 14px monospace}
-.pager button{border:1.5px solid;border-radius:50%;width:34px;height:34px;background:var(--cream);font-size:20px}
+.pager button{display:grid;place-items:center;border:1.5px solid;border-radius:50%;width:34px;height:34px;background:var(--cream)}
+.pager svg{width:20px;height:20px;stroke:currentColor;stroke-width:2}
 .pager button:disabled{opacity:.35;cursor:default}
 .postText{overflow:auto;padding:clamp(24px,3vw,42px);padding-top:50px;align-self:center;max-height:100%}
 .feedReader h1{font:700 clamp(20px,2vw,28px)/1.45 Arial,sans-serif;margin-bottom:10px}
