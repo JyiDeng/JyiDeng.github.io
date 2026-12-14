@@ -1,0 +1,23 @@
+const ink="#171919",yellow="#ffda2f",red="#ff553d",blue="#2456eb",white="#fffdee"
+function svg(content,box='0 0 120 100',cls=''){
+ return `<svg class="${cls}" aria-hidden="true" viewBox="${box}" fill="none" stroke="${ink}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">${content}</svg>`
+}
+const sun=svg(`<path fill="${yellow}" d="M60 2l9 16 15-12 1 19 20-3-9 17 18 7-17 10 12 16-21-1 3 19-18-9-6 17-12-15-14 13-2-19-20 5 9-19-19-5 16-12-14-14 21-1-4-19 18 9z"/><g transform="rotate(-12 60 50)" fill="${ink}"><ellipse cx="51" cy="43" rx="2" ry="6"/><ellipse cx="69" cy="43" rx="2" ry="6"/><path fill="none" d="M43 58q15 22 34-1"/></g>`)
+const art=[
+ svg(`<g transform="rotate(8 60 50)"><path d="M58 25V12"/><circle cx="58" cy="9" r="6" fill="${red}"/><rect x="12" y="41" width="96" height="24" rx="7" fill="${blue}"/><rect x="23" y="24" width="74" height="57" rx="15" fill="${white}"/><rect x="31" y="34" width="58" height="31" rx="12" fill="${ink}"/><path stroke="#86ffdb" stroke-width="5" d="M47 44v9m24-9v9"/><path d="M54 72q6 5 12-1"/></g><path d="M9 24l7 5m1-18 5 9m77 4 9-8m-3 15 10-2"/>`),
+ svg(`<g transform="rotate(-12 60 50)"><path fill="${yellow}" d="M24 15h57l18 10v51L79 86H23z"/><rect x="19" y="14" width="62" height="62" rx="5" fill="${white}"/><rect x="27" y="21" width="46" height="34" rx="6" fill="${blue}"/><path stroke="white" d="M42 30v7m14-7v7m-15 6q7 8 16 0"/><path d="M56 65h15m16-29v13m6-10v10"/><circle cx="31" cy="65" r="2" fill="${red}"/><path d="M21 76h61l-7 12H10z" fill="#ffc1df"/><path d="M23 82h42"/></g><path d="M11 21l-7-4m13-3-4-8m88 7 7-8m-2 17 10-2"/>`),
+ svg(`<g transform="rotate(12 60 47)"><path d="M21 44h77L87 87H33z" fill="#ff9bb4"/><path d="M32 67l55-13"/><path d="M24 45C2 38 8 14 29 18 36 0 62 5 65 18 83 5 99 17 96 30 115 35 104 57 86 53 77 66 56 59 54 48 43 58 27 53 24 45Z" fill="#ff9bb4"/><path d="M31 18q12 0 12 11m22-11q-12 6-6 17m37-5q-11-5-17 4m-50 5q10-7 14 2m26 3q4-6 10-1"/><path d="M55 48q-8-5-1-12"/></g><path fill="${yellow}" d="M94 3l3 12 12 4-12 3-5 13-3-13-10-4 11-3z"/>`),
+ svg(`<g transform="rotate(-14 60 50)"><ellipse cx="60" cy="49" rx="36" ry="36" fill="#a996ff"/><path fill="${yellow}" d="M25 40C-17 48 5 69 59 65c52-3 83-27 36-28l1 6C133 46 9 66 24 47z"/><path d="M36 32q12-15 31-12m7 57 8-6M51 35v6m16-6v6m-14 5q5 6 11-1"/></g><path fill="${red}" d="M99 4l2 10 11 4-10 3-4 11-2-11-10-3 10-4z"/>`),
+ svg(`<g transform="rotate(12 60 50)"><path fill="#69d6ad" d="M6 50Q54-19 114 50 61 119 6 50Z"/><path fill="${white}" d="M6 50Q60-5 114 50 57 106 6 50Z"/><circle cx="60" cy="50" r="26" fill="${blue}"/><circle cx="60" cy="50" r="14" fill="${ink}"/><circle cx="66" cy="44" r="5" fill="white" stroke="none"/><path d="M56 13V2M36 18l-4-10m46 9 4-10M20 27l-7-8m82 8 8-8M42 83l-4 8m22-5v9m19-13 5 8"/></g>`)
+]
+const forms=[
+'M55 216C-4 210 0 130 51 121 32 69 92 38 130 60 147 -8 271 -7 290 65 336 44 384 81 368 124 433 151 391 232 333 218 318 257 252 265 218 237 180 278 104 260 97 228 79 238 64 232 55 216Z',
+'M69 224C-8 226 -4 124 53 119 31 76 85 40 123 58 155 -11 259 0 278 57 329 27 380 77 359 115 426 127 404 224 340 217 324 260 262 265 231 239 197 271 137 266 116 237 97 245 77 240 69 224Z',
+'M59 211C-4 211 -6 131 47 115 32 64 81 28 132 52 165 -10 271 -2 292 64 337 40 386 81 367 127 421 152 392 229 335 216 308 267 251 261 224 237 190 272 122 268 105 230 77 240 65 225 59 211Z']
+function puff(n){
+ const d=forms[n%3]
+ return svg(`<defs><pattern id="dots${n}" patternUnits="userSpaceOnUse" width="5" height="5"><circle cx="2" cy="2" r="1" fill="#4071bb" stroke="none"/></pattern></defs><path d="${d}" transform="translate(1 5)" fill="${ink}"/><path d="${d}" fill="${white}"/><path stroke="none" fill="url(#dots${n})" d="M57 200q27 27 52 15 43 57 111 10 50 36 110-22 13 1 21-1-8 9-18 11-45 65-111 21-77 57-117-7-34 7-48-27"/>`,'0 0 405 273','shape')
+}
+const plane=svg(`<path stroke-dasharray="7 9" stroke-width="2.5" d="M3 83C95 116 206 41 151 26 103 13 130 128 273 51"/><g transform="rotate(-9 311 40)"><path fill="${red}" d="M252 20l116-13-65 77-9-38z"/><path fill="#ffad90" d="M368 7l-74 39 9 38 12-28z"/><path fill="${ink}" d="M303 84l12-28 11 6z"/><path fill="${red}" d="M368 7l-53 49 40 19z"/></g>`,'0 0 380 106','plane')
+const spark=svg('<path fill="#ffdb29" d="M53 2Q55 42 92 48 57 50 51 96 46 52 12 48 46 42 53 2Z"/>','0 0 100 100')
+const bank=svg('<path fill="#e7f5ff" d="M-10 19Q66 18 74 87C117 58 185 77 192 132Q238 116 271 163H1170Q1204 110 1253 124C1265 79 1305 62 1357 80Q1369 17 1450 9V190H-10Z"/><path fill="#fffdef" d="M-10 53Q42 50 51 119Q132 84 156 159Q202 135 245 184H1202Q1238 141 1274 156Q1290 90 1377 113Q1391 54 1450 48V200H-10Z"/>','0 0 1440 178','bank')
