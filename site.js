@@ -79,9 +79,10 @@ function stream(type){
 function showProject(id){
  const project=projects.find(p=>p[2]===id)
  if(!project)return
- const [pic,title,repo,text]=project
+ const [pic,title,repo,text,,game]=project
+ const play=game?link(new URL(game,location.href).href,'开始游戏')+' ':''
  const github='https://github.com/JyiDeng/'+repo
- show(title,`<img src="assets/${pic}.webp" alt="${title}界面"><div class="description"><strong>${text}</strong><p>${details[pic]}</p></div>${link(demos[pic]||github,demos[pic]?'前往网页':'前往 GitHub 项目页')}`,'wide project')
+ show(title,`<img src="assets/${pic}.webp" alt="${title}界面"><div class="description"><strong>${text}</strong><p>${details[pic]}</p></div>${play}${link(demos[pic]||github,demos[pic]?'前往网页':'前往 GitHub 项目页')}`,'wide project')
 }
 function show(title,body,style=''){
  modal.className=style
