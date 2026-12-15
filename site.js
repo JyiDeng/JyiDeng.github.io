@@ -43,10 +43,11 @@ function gallery(){
  $('input').oninput=$('select').onchange=update
  update()
 }
+const hashtags=tags=>tags.map(t=>'#'+escapeHTML(t)).join('　')
 function stream(type){
  const life=type==='life',items=entries.filter(i=>i.type===type).sort((a,b)=>b.date.localeCompare(a.date)||(b.time||'').localeCompare(a.time||''))
  const tags=[...new Set(items.flatMap(i=>i.tags))]
- main.innerHTML=`<div class="stream"><h1>${life?'兴趣相册':'Stream'} <small>${life?'PHOTO DIARY':'时间流 · 快速REPOSTS'}</small></h1><div class="tags"></div><div class="posts"></div></div>`
+ main.innerHTML=`<div class="stream"><h1>${life?'兴趣相册':'Stream'} <small>${life?'PHOTO DIARY':'时间流 · 原创与转载'}</small></h1><div class="tags"></div><div class="posts"></div></div>`
  if(!items.length){
  $('.posts').innerHTML=`<div class="empty">${svg('<path fill="#fffdf0" d="M10 47Q14 92 59 92T110 47Z"/><ellipse cx="60" cy="47" rx="50" ry="14" fill="#ffc83e"/><path fill="white" d="M22 48 Q15 33 33 32 Q39 14 55 26 Q71 19 78 37 Q102 43 89 50 Q53 58 22 48Z"/><circle cx="57" cy="40" r="11" fill="#ff7b31"/><path d="M46 70v3m25-3v3m-18 4q5 7 11 0M77 35l28-30M83 38l33-27"/>')}<h2>好吃的，留张照片</h2><p>第一张照片还没来。</p></div>`
  return
@@ -55,8 +56,20 @@ function stream(type){
   $('.tags').innerHTML=['',...tags].map((t,i)=>`<button aria-pressed="${tag===t}" data-tag="${i}">${t?'# '+escapeHTML(t):'全部'}</button>`).join('')
   $('.posts').innerHTML=items.filter(i=>!tag||i.tags.includes(tag)).map(item=>{
    const {date,a,url,text,source,images,id}=item
-   if(life)return `<a class="photo" href="#life/${id}"><img src="assets/${safe(images[0])}" alt="${safe(a)}"><strong>${escapeHTML(a)}</strong><small>${date} · ${images.length} 张</small></a>`
+   if(life)return `<a class="photo" href="#life/${id}"><img src="assets/${safe(images[0])}" alt="${safe(a)}"><div class="caption">
+    <strong>${escapeHTML(a)}</strong>
+    ${paragraphs(text)}
+    <span class="photoTags">${hashtags(item.tags)}</span>
+    <small>${date} · ${images.length} 张</small>
+   </div></a>`
    const target=`href="#feed/${id}"`
+   if(!url)return `<div class="post">
+    ${postTime(item)}
+    <a class="note original" ${target}>
+     <strong>${escapeHTML(a)}</strong>
+     <div class="comment">${paragraphs(text)}<div class="foot">${hashtags(item.tags)}</div></div>
+    </a>
+   </div>`
    return `<div class="post">
     ${postTime(item)}
     <div class="note">
@@ -88,7 +101,7 @@ function showPost(item){
   ${count>1?`<div class="pager"><button aria-label="上一张">${icon('M20 12H4m6-6-6 6 6 6')}</button><output aria-live="polite"></output><button aria-label="下一张">${icon('M4 12H20m-6-6 6 6-6 6')}</button></div>`:''}
  </div>`:''
  show(escapeHTML(a),`${postTime(item)}${paragraphs(text)}
-  <div class="postTags">${tags.map(t=>'#'+escapeHTML(t)).join('　')}</div>
+  <div class="postTags">${hashtags(tags)}</div>
   ${link(url,escapeHTML(source||'查看原帖'))}`,'feedReader',viewer)
  if(!count)return
  let index=0
@@ -174,7 +187,7 @@ function render(){
  }
  if(key==='life'&&id){
   const item=entries.find(i=>i.id===id&&i.type==='life')
-  if(item)show(escapeHTML(item.a),paragraphs(item.text)+pictures(item),'album')
+  if(item)show(escapeHTML(item.a),paragraphs(item.text)+`<div class="postTags">${hashtags(item.tags)}</div>`+pictures(item),'album')
  }
  if(key==='ideas'&&id==='list')show('科技断言',rows(ideas.map(([k,a,b,t,d])=>[escapeHTML(d),escapeHTML(a+b),'ideas/'+k])))
  else if(key==='ideas'&&id){
