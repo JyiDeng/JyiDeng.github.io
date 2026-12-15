@@ -1,5 +1,5 @@
 const projects=[
-[22,'My Tiny Space 2.0','My-Tiny-Space-2.0','在晴湖镇，轮流体验六位居民的一天。',2026,'games/tiny-space-2/'],
+[22,'My Tiny Space 2.0','My-Tiny-Space-2.0','在晴湖镇，轮流体验六位居民的一天。',2026,'My-Tiny-Space-2.0/'],
 [18,'生成模型入门101','Generative-Model-101','从视觉基础学到图像和视频生成。',2026],
 [15,'日本旅行模拟器','japan_travel_simulation','跟着旅行相册读日语，逛日本。',2026],
 [17,'小猪养成日记','happy_piggy','每学一小时，就攒一只小猪罐子。',2026],
