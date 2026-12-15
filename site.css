@@ -169,16 +169,21 @@ dialog .pill{color:var(--ink);line-height:1.45}
 .original{grid-template-columns:1fr}
 .original strong{padding:14px 20px;background:#ffeb94;border-radius:13px 13px 0 0;border-bottom:2px solid}
 .original:hover strong{background:var(--gold)}
-.life .posts{display:grid;gap:24px}
-.photo{display:grid;grid-template-columns:36% 1fr;align-items:center;gap:clamp(12px,4vw,48px);padding:12px}
-.caption{display:grid;gap:clamp(6px,1vw,14px)}
-.caption strong{font-size:clamp(16px,2vw,22px)}
-.photoTags{color:var(--blue);font-size:14px}
-.photo img{width:100%;aspect-ratio:1.4;object-fit:cover;border-radius:8px}
+.life .posts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:28px}
+.photo{padding:12px}
+.photo strong,.photo small{display:block;margin:10px}
+.photo img{width:100%;aspect-ratio:1.15;object-fit:cover;border-radius:8px}
+.album{width:min(920px,94vw)}
+.album section{display:grid;grid-template-columns:56% 44%;align-items:center;padding:0;border-radius:20px}
+.albumPhotos{display:grid;gap:8px}
+.albumPhotos img{width:100%;margin:0;max-height:80dvh;object-fit:contain}
+.album .postText{padding:48px clamp(12px,3vw,36px) 24px}
+.album h1{font-size:clamp(16px,2.4vw,26px);line-height:1.45;margin:0}
+.album .postTags{margin:0}
 @media(max-width:600px){
- .photo{grid-template-columns:38% 1fr;padding:9px;font-size:14px}
- .photo img{aspect-ratio:1}
- .photoTags{font-size:12px}
+ .album section{grid-template-columns:50% 50%;font-size:14px}
+ .album .postTags{font-size:12px}
+ .album p{margin:8px 0}
 }
 .empty{grid-column:1/-1;margin:4vh auto;text-align:center;width:min(100%,450px);transform:rotate(-3deg)}
 .empty svg{width:140px;margin:auto auto 18px}

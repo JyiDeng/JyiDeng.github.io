@@ -56,12 +56,7 @@ function stream(type){
   $('.tags').innerHTML=['',...tags].map((t,i)=>`<button aria-pressed="${tag===t}" data-tag="${i}">${t?'# '+escapeHTML(t):'全部'}</button>`).join('')
   $('.posts').innerHTML=items.filter(i=>!tag||i.tags.includes(tag)).map(item=>{
    const {date,a,url,text,source,images,id}=item
-   if(life)return `<a class="photo" href="#life/${id}"><img src="assets/${safe(images[0])}" alt="${safe(a)}"><div class="caption">
-    <strong>${escapeHTML(a)}</strong>
-    ${paragraphs(text)}
-    <span class="photoTags">${hashtags(item.tags)}</span>
-    <small>${date} · ${images.length} 张</small>
-   </div></a>`
+   if(life)return `<a class="photo" href="#life/${id}"><img src="assets/${safe(images[0])}" alt="${safe(a)}"><strong>${escapeHTML(a)}</strong><small>${date} · ${images.length} 张</small></a>`
    const target=`href="#feed/${id}"`
    if(!url)return `<div class="post">
     ${postTime(item)}
@@ -187,7 +182,7 @@ function render(){
  }
  if(key==='life'&&id){
   const item=entries.find(i=>i.id===id&&i.type==='life')
-  if(item)show(escapeHTML(item.a),paragraphs(item.text)+`<div class="postTags">${hashtags(item.tags)}</div>`+pictures(item),'album')
+  if(item)show(escapeHTML(item.a),paragraphs(item.text)+`<div class="postTags">${hashtags(item.tags)}</div>`,'album',`<div class="albumPhotos">${pictures(item)}</div>`)
  }
  if(key==='ideas'&&id==='list')show('科技断言',rows(ideas.map(([k,a,b,t,d])=>[escapeHTML(d),escapeHTML(a+b),'ideas/'+k])))
  else if(key==='ideas'&&id){
