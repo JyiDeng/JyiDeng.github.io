@@ -1,5 +1,22 @@
 const entries = [
   {
+    "type": "feed",
+    "id": "reading-paper-figures",
+    "date": "2026.12.16",
+    "time": "21:16",
+    "a": "读论文主图",
+    "b": "",
+    "title": "",
+    "text": "我发现很多论文主图读不懂 是因为我默认从上往下看图 而作者是从下往上画的 🤡",
+    "tags": [
+      "原创",
+      "科研日常"
+    ],
+    "source": "",
+    "url": "",
+    "images": []
+  },
+  {
     "type": "life",
     "id": "86c5e95aa7be252ccac9",
     "date": "2026.12.02",
