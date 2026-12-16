@@ -1,4 +1,5 @@
 const projects=[
+[23,'科研速查手册','AI-Symbols-Cheat-Sheet','查论文里的符号和公式，移动鼠标查看函数曲线上的数值。',2026],
 [22,'My Tiny Space 2.0','My-Tiny-Space-2.0','在晴湖镇，轮流体验六位居民的一天。',2026,'My-Tiny-Space-2.0/'],
 [18,'生成模型入门101','Generative-Model-101','从视觉基础学到图像和视频生成。',2026],
 [15,'日本旅行模拟器','japan_travel_simulation','跟着旅行相册读日语，逛日本。',2026],
@@ -29,6 +30,7 @@ const paper=`<div class="paper">
 <h2>中文摘要</h2>
 固定测试题可能混入大语言模型的训练数据，开发者也可能针对排行榜反复调整模型。为了评估模型在新题上的表现，研究团队建立了一个包含 22 万道研究生水平试题的非公开题库，每次评测都重新抽题。团队检查试题是否泄露，并用专家的评分校准负责打分的模型。校准后，模型与专家的判断有 90% 一致。团队在 30 个月内跟踪了近 60 个模型，发现它们在知识记忆类任务上的进步趋缓。动态测试还揭示了固定试卷难以发现的试题泄露风险，多次测试得到的相对排名较为稳定。</div></div>`
 const details={
+23:'读到陌生的记号，可以直接搜符号、中文或英文。手册收录了 80 个条目，涵盖概率统计、模型训练和评价指标。打开易混缩写一章，拖动滑块就能比较离群点对 MSE 和 MAE 的影响。',
 22:'点头像就能切换居民。你可以约邻居去湖边散步，等天黑后一起看星星。点「自由生活」，居民就会从你停下的地方出发，继续当天的安排。',
 18:'全套课程共 59 课，可以先跟着前 23 课学习，再按兴趣选读。每课附五道练习，浏览器会保存答题进度，也可以从图集回看各个模型的结构。',
 19:'读完或听完一段材料，试着用自己的话讲一遍。也可以直接挑一道题自由发挥，再回听录音。训练记录保存在本机。',
@@ -49,4 +51,4 @@ const details={
 9:'写下几句话，按 Ctrl + Enter 就能保存。记录会按日期写进 Markdown 文件，之后可以在常用的笔记软件里打开。',
 11:'在 Ubuntu 上用弹窗提醒自己离开座位。工作确认窗口也能记下当前进度，下班前可以按日期回顾日志。'
 }
-const demos={18:"https://jyideng.github.io/Generative-Model-101/",15:'https://jyideng.github.io/japan_travel_simulation/',3:'https://jyideng.github.io/fudan_useful_websites/'}
+const demos={23:"https://jyideng.github.io/AI-Symbols-Cheat-Sheet/",18:"https://jyideng.github.io/Generative-Model-101/",15:'https://jyideng.github.io/japan_travel_simulation/',3:'https://jyideng.github.io/fudan_useful_websites/'}
