@@ -1,6 +1,23 @@
 const entries = [
   {
     "type": "feed",
+    "id": "enjoying-speed",
+    "date": "2026.12.23",
+    "time": "10:32",
+    "a": "我的观点",
+    "b": "",
+    "title": "",
+    "text": "我逐渐开始有胆量享受身体能体会到的速度，比如借助惯性不扶着墙滑冰，比如自行车冲下坡。",
+    "tags": [
+      "原创",
+      "我的观点"
+    ],
+    "source": "",
+    "url": "",
+    "images": []
+  },
+  {
+    "type": "feed",
     "id": "reading-paper-figures",
     "date": "2026.12.16",
     "time": "21:16",
